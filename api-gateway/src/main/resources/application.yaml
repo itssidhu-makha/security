@@ -1,0 +1,18 @@
+server:
+  port: 8090
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: orders-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/orders/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/demo-realm
+          audiences:
+            - api-gateway

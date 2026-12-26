@@ -1,0 +1,98 @@
+{
+  "realm": "demo-realm",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "clientScopes": [
+    {
+      "name": "markets",
+      "description": "Adds api-gateway audience when markets scope is requested",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "gateway-audience-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "api-gateway",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "bff-client",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "bff-super-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": [
+        "http://localhost:8080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8080/*"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "markets"
+      ]
+    },
+    {
+      "clientId": "inventory-service",
+      "enabled": true,
+      "clientAuthenticatorType": "client-jwt",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "attributes": {
+        "use.jwks.url": "false",
+        "jwt.credential.certificate": "MIICtDCCAZwCCQCzm5XfFKfmwTANBgkqhkiG9w0BAQsFADAcMRowGAYDVQQDDBFpbnZlbnRvcnktc2VydmljZTAeFw0yNjExMjQyMzEyMTNaFw0yNzExMjQyMzEyMTNaMBwxGjAYBgNVBAMMEWludmVudG9yeS1zZXJ2aWNlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2D9V3uS8691jhkGnTgnCBOWbI+tLv21Rq0MfVKI88uPSlvnVOWjPGGV50bdjM24xj7y/EVrw4phWGavdM+ibyKzUGRslL0T7aLL5wFoletRh6mk4Fw2U+fR9UPA0+tEyExiX0ptChoVSJmU4bxGMsKXj4hDhMYyDTcugm3b4HU9rL0qrH2ooWL3t8JkwZY0MD0keAqxUVxi3EKIMAeSyHVSPD03Zi2uR+a+2iPzmvjPT+3PQ69LWfwC3BMr+UgtZ+Hw1RkKSUYfuEcYaxB9EaxSkgbBr5lRNTElSHWu9BiGL9YX5gMn0z9a5sKn3CyyZGXyA2BF5E+JoIPAglzahqwIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQDR23HWfHuZGap1SlE1OmrqIQF+5zMouBw+lHYtK1whvobrq/bSqPsnb1HbzcBs5AC05yTzzdMIMdUMX7lukYMYOpq6pp+4v1AslY0K06eZxwSHs0EaG5TfSapXsCPAlUUuawGVbZ/uqeY6y0QcmxWmCm7NEdwKddmO3Zar0OQpwA2fv1ehZsH0sVy1Eb+VqAZmwxJ0/xeg9R5DrXJMDsmqD5Cv8XqC6CSjl5zAJCqSdcg4Jnrqe/2t47Mbzdn5YsqkCNsq91t6hqitccWKSAPZ9OMhy5fcZSxwrTCzQKF/7YkFWjyLnt+090VLZVhNW1T5KaR7NN4/GtFETIEhUuiC%"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email",
+        "markets"
+      ],
+      "optionalClientScopes": [
+      ]
+    }
+
+  ],
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "email": "alice@example.com",
+      "firstName": "Alice",
+      "lastName": "Smith",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
