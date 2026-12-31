@@ -1,5 +1,6 @@
 server:
   port: 8081
+  address: 127.0.0.1
 
 spring:
   application:
@@ -9,3 +10,5 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8180/realms/demo-realm
+gateway:
+  secret: local-dev-gateway-secret

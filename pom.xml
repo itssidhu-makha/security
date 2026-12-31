@@ -24,6 +24,13 @@
             <module>downstream-service</module>
         </modules>
 
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
         <dependencyManagement>
             <dependencies>
                 <dependency>
@@ -33,6 +40,8 @@
                     <type>pom</type>
                     <scope>import</scope>
                 </dependency>
+
+
             </dependencies>
         </dependencyManagement>
     </project>

@@ -16,7 +16,10 @@ spring:
             client-authentication-method: client_secret_basic
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
-            scope: openid, profile, email
+            scope:
+              - openid
+              - markets
+              - profile
         provider:
           keycloak:
             issuer-uri: http://localhost:8180/realms/demo-realm

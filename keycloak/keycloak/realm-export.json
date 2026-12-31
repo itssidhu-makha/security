@@ -6,6 +6,86 @@
   "ssoSessionMaxLifespan": 36000,
   "clientScopes": [
     {
+      "name": "openid",
+      "description": "OpenID Connect built-in scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "profile",
+      "description": "OpenID Connect built-in profile scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "username",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "username",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "preferred_username",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "full name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-full-name-mapper",
+          "config": {
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "description": "OpenID Connect built-in email scope",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true"
+      },
+      "protocolMappers": [
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "email",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email",
+            "jsonType.label": "String"
+          }
+        },
+        {
+          "name": "email verified",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "userinfo.token.claim": "true",
+            "user.attribute": "emailVerified",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "email_verified",
+            "jsonType.label": "boolean"
+          }
+        }
+      ]
+    },
+    {
       "name": "markets",
       "description": "Adds api-gateway audience when markets scope is requested",
       "protocol": "openid-connect",
@@ -45,10 +125,8 @@
         "post.logout.redirect.uris": "http://localhost:8080/*"
       },
       "defaultClientScopes": [
-        "web-origins",
-        "acr",
+        "openid",
         "profile",
-        "roles",
         "email"
       ],
       "optionalClientScopes": [
@@ -67,17 +145,13 @@
         "jwt.credential.certificate": "MIICtDCCAZwCCQCzm5XfFKfmwTANBgkqhkiG9w0BAQsFADAcMRowGAYDVQQDDBFpbnZlbnRvcnktc2VydmljZTAeFw0yNjExMjQyMzEyMTNaFw0yNzExMjQyMzEyMTNaMBwxGjAYBgNVBAMMEWludmVudG9yeS1zZXJ2aWNlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2D9V3uS8691jhkGnTgnCBOWbI+tLv21Rq0MfVKI88uPSlvnVOWjPGGV50bdjM24xj7y/EVrw4phWGavdM+ibyKzUGRslL0T7aLL5wFoletRh6mk4Fw2U+fR9UPA0+tEyExiX0ptChoVSJmU4bxGMsKXj4hDhMYyDTcugm3b4HU9rL0qrH2ooWL3t8JkwZY0MD0keAqxUVxi3EKIMAeSyHVSPD03Zi2uR+a+2iPzmvjPT+3PQ69LWfwC3BMr+UgtZ+Hw1RkKSUYfuEcYaxB9EaxSkgbBr5lRNTElSHWu9BiGL9YX5gMn0z9a5sKn3CyyZGXyA2BF5E+JoIPAglzahqwIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQDR23HWfHuZGap1SlE1OmrqIQF+5zMouBw+lHYtK1whvobrq/bSqPsnb1HbzcBs5AC05yTzzdMIMdUMX7lukYMYOpq6pp+4v1AslY0K06eZxwSHs0EaG5TfSapXsCPAlUUuawGVbZ/uqeY6y0QcmxWmCm7NEdwKddmO3Zar0OQpwA2fv1ehZsH0sVy1Eb+VqAZmwxJ0/xeg9R5DrXJMDsmqD5Cv8XqC6CSjl5zAJCqSdcg4Jnrqe/2t47Mbzdn5YsqkCNsq91t6hqitccWKSAPZ9OMhy5fcZSxwrTCzQKF/7YkFWjyLnt+090VLZVhNW1T5KaR7NN4/GtFETIEhUuiC%"
       },
       "defaultClientScopes": [
-        "web-origins",
-        "acr",
+        "openid",
         "profile",
-        "roles",
         "email",
         "markets"
       ],
-      "optionalClientScopes": [
-      ]
+      "optionalClientScopes": []
     }
-
   ],
   "users": [
     {

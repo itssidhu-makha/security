@@ -25,7 +25,7 @@ public class SecurityConfig {
 
         //RPC initiated OIDC logout
         OidcClientInitiatedLogoutSuccessHandler logoutHandler = new OidcClientInitiatedLogoutSuccessHandler(repo);
-        logoutHandler.setPostLogoutRedirectUri("/{baseUrl}");
+        logoutHandler.setPostLogoutRedirectUri("{baseUrl}/");
 
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/favicon.ico", "/error", "/webjars/**", "/css/**", "/js/**").permitAll()
